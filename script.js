@@ -56,3 +56,7 @@ function resetGame() {
     });
     currentTurn = 'X';
 }
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { handleClick, swapTurns, checkWin, isDraw, resetGame };
+}
