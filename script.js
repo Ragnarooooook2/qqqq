@@ -1,12 +1,22 @@
+const BOARD_SIZE = 9;
 const cells = document.querySelectorAll('[data-cell]');
 let currentTurn = 'X';
+
+if (cells.length !== BOARD_SIZE) {
+    throw new Error(
+        `Tic Tac Toe: expected ${BOARD_SIZE} elements matching [data-cell], found ${cells.length}`
+    );
+}
 
 cells.forEach(cell => {
     cell.addEventListener('click', handleClick, { once: true });
 });
 
 function handleClick(e) {
-    const cell = e.target;
+    const cell = e.currentTarget;
+    if (cell.textContent !== '') {
+        return;
+    }
     cell.textContent = currentTurn;
     if (checkWin(currentTurn)) {
         alert(`${currentTurn} wins!`);
